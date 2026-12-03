@@ -154,67 +154,82 @@ is supplied, it must agree with the token IDs and configured padding token.
 
 The model derives a padding mask internally for attention operations.
 
-## 10. Training Objective — Planned
+## 10. Training Objective — Implemented
 
-The planned training objective is symmetric contrastive learning on positive
-query-code pairs.
+Implemented in `backend/app/training/losses.py`.
 
-For a batch of N positive pairs:
+The current objective is multi-positive query-to-code InfoNCE.
 
-1. Encode the queries.
-2. Encode the corresponding code chunks.
-3. Calculate normalized query-code similarities.
-4. Apply temperature scaling.
-5. Calculate query-to-code cross-entropy.
-6. Calculate code-to-query cross-entropy.
-7. Average both directional losses.
+For each query:
 
-The symmetric objective is planned for the training phase; it is not part
-of the currently implemented neural architecture.
+1. Encode the query and eligible code candidates.
+2. Calculate query-to-code embedding similarities.
+3. Apply temperature scaling.
+4. Use an explicit candidate mask to select eligible candidates.
+5. Use an explicit positive mask to identify relevant candidates.
+6. Calculate the difference between the log-sum-exp of eligible candidates
+   and the log-sum-exp of positive candidates.
+7. Average the per-query losses.
 
-Training data is expected to include:
+Every query used by the loss must have at least one positive and one eligible
+candidate. Positive candidates must also be eligible.
 
-- Positive query-code pairs.
-- Random negatives.
-- Hard negatives selected from semantically or lexically similar but
-  incorrect chunks.
+Unlabeled query-code pairs are not automatically treated as negatives.
 
-Hard negatives must be checked carefully to avoid treating valid solutions
-as incorrect examples.
+The current objective is directional (query-to-code). A symmetric
+query-to-code/code-to-query objective is not implemented.
 
-## 11. Training Controls — Planned
+See [TRAINING.md](TRAINING.md) for details.
 
-The training pipeline should support:
+## 11. Training Controls — Implemented
 
-- Fixed random seeds.
-- Training-only vocabulary construction.
-- Repository-level data splits.
-- Validation-based checkpoint selection.
-- Learning-rate scheduling.
+The training infrastructure supports:
+
+- Validated immutable training configuration.
+- Python and PyTorch random seeding.
+- Automatic or explicit CPU, CUDA, and MPS device selection.
+- AdamW optimization by default.
 - Gradient clipping.
-- Early stopping where appropriate.
-- Checkpoint and optimizer-state persistence.
-- Experiment configuration logging.
+- Validation after each epoch.
+- Validation-loss-based checkpoint selection.
+- Patience-based early stopping.
+- Best-model weight restoration.
+- Atomic checkpoint persistence.
+- Optional optimizer-state persistence.
+- Recall@K and Mean Reciprocal Rank evaluation.
 
-These controls will be implemented in the dataset and training phases.
+The current implementation does not include learning-rate scheduling,
+DataLoader worker-process execution, or a complete training-resume workflow.
+The configured `num_workers` value is currently reserved and unused.
 
-## 12. Evaluation — Planned
+Validation currently evaluates the complete validation candidate pool in
+one batch. Large validation datasets may require a more memory-efficient
+evaluation strategy.
 
-Evaluate against:
+See [TRAINING.md](TRAINING.md).
 
+## 12. Evaluation — Partially Implemented
+
+The training infrastructure implements:
+
+- Recall@K.
+- Mean Reciprocal Rank (MRR).
+
+The current trainer calculates these metrics on the validation partition
+for checkpoint selection and reporting.
+
+The following broader evaluation work remains for a later phase:
+
+- Precision@K.
+- NDCG@K.
 - Keyword-search baseline.
 - TF-IDF baseline.
-- Custom CodeSenseNet.
 - Hybrid semantic and lexical ranking.
+- Query latency.
+- Held-out testing-partition evaluation.
 
-Metrics:
-
-- Precision@1
-- Precision@5
-- Recall@5
-- Mean Reciprocal Rank
-- NDCG@10
-- Query latency
+No retrieval performance results are claimed until a real dataset has been
+prepared and evaluated.
 
 ## 13. Model Artifact Versioning
 
@@ -257,8 +272,11 @@ before increasing dataset size or model complexity.
 The custom neural architecture is implemented in
 `backend/app/models/` and has dedicated tests in `backend/tests/models/`.
 
-The complete backend test suite passed with 369 tests after Phase 5
-implementation.
+The complete backend test suite passed with 628 tests after Phase 7
+implementation, with one existing Starlette deprecation warning.
 
-Dataset construction, contrastive training, checkpoint management,
-vector indexing, and semantic retrieval remain future phases.
+Dataset construction and training infrastructure are implemented.
+Vector indexing, semantic retrieval, and held-out retrieval evaluation
+remain future phases.
+
+No real-data training run or retrieval performance result is claimed.

@@ -14,7 +14,7 @@ for syntax-aware parsing, a custom dual-encoder neural architecture implemented 
 PyTorch, and FAISS for vector similarity retrieval. FastAPI exposes the backend services,
 React provides the user interface, and SQLite stores repository and code-chunk metadata.
 
-The model will be trained from permitted code-description pairs. No pretrained language
+The intended model training data consists of permitted code-description pairs. The training infrastructure is implemented, but no real-data training run has been completed.
 model, pretrained code model, or external AI inference API will be used.
 
 ## 3. Problem Statement
@@ -32,7 +32,7 @@ natural-language queries and source-code snippets.
 - Parse source files into syntax-aware code chunks.
 - Build a custom tokenizer and vocabulary.
 - Implement a dual-encoder neural model from scratch.
-- Train embeddings using contrastive learning.
+- Train embeddings using multi-positive query-to-code contrastive learning.
 - Retrieve similar code using FAISS.
 - Combine semantic and lexical relevance scores.
 - Provide repository indexing and search APIs.
@@ -92,7 +92,25 @@ Tree-sitter grammar.
 - Record dataset provenance and applicable licenses.
 - Do not execute indexed source code during scanning or search.
 
-## 9. Expected Deliverables
+## 9. Implementation Progress
+
+Phases 0–7 have implementation and automated validation records.
+
+Implemented components include repository scanning, multi-language parsing,
+syntax-aware chunking, custom tokenization, CodeSenseNet architecture,
+dataset construction, and model training infrastructure.
+
+Phase 7 provides contrastive loss, training batches, validation metrics,
+checkpoint management, and a training loop.
+
+The existence of training infrastructure does not mean that a production
+dataset has been assembled or that a real model training run has completed.
+Vector indexing, semantic retrieval, and end-to-end evaluation remain future
+implementation phases.
+
+See [Phase 7 — Model Training](PHASES/PHASE_7_MODEL_TRAINING.md).
+
+## 10. Expected Deliverables
 - Documented source code.
 - Multi-language repository scanner and parser.
 - Custom tokenizer and vocabulary.
@@ -104,7 +122,7 @@ Tree-sitter grammar.
 - Automated tests and benchmark reports.
 - Installation and usage documentation.
 
-## 10. Success Criteria
+## 11. Success Criteria
 The project will be considered functionally complete when a user can index a supported
 repository, submit a natural-language query, and receive ranked source-code results with
 repository, file, language, and location metadata.

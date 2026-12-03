@@ -276,3 +276,36 @@ been assembled.
 
 See [Phase 6 — Dataset Construction](PHASES/PHASE_6_DATASET_CONSTRUCTION.md)
 for implementation details and limitations.
+
+## 15. Training Integration
+
+Phase 7 provides `TrainingDataset` and `TrainingBatch` in
+`backend/app/training/dataset.py`.
+
+The training dataset accepts validated examples from the training or
+validation partition. The testing partition is deliberately excluded from
+this interface.
+
+Batches group examples by query, deduplicate code candidates, and construct
+explicit positive and candidate eligibility masks.
+
+Only explicitly annotated query-code pairs are eligible for the contrastive
+objective. Unlabeled pairs are not assumed to be negative.
+
+The trainer excludes query rows that do not have at least one eligible
+negative candidate. Positive-only groups can exist in the dataset but cannot
+contribute to contrastive optimization without eligible negatives.
+
+The tokenizer must be fitted using training partition text only. Validation
+and testing records must not be used to update BPE merges or vocabulary
+entries.
+
+The same serialized tokenizer artifact must be used for validation and
+subsequent inference.
+
+See [TRAINING.md](TRAINING.md) and
+[Phase 7 — Model Training](PHASES/PHASE_7_MODEL_TRAINING.md).
+
+Phase 7 implements the training infrastructure. It does not claim that a
+production dataset has been assembled or that a real-data training run has
+been completed.
