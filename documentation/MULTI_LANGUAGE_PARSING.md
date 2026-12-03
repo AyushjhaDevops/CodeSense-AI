@@ -286,8 +286,14 @@ Latest recorded full backend validation:
 A Starlette deprecation warning was reported by the test environment;
 the test suite still passed.
 
-## 15. Next Phase
+## 15. Subsequent Phase Status
 
-Phase 4 — Custom Tokenizer and Vocabulary System — is complete. The syntax-aware chunks produced in this phase are processed by the project-owned lexer and tokenizer. See [TOKENIZER.md](TOKENIZER.md).
+Phase 4 — Custom Tokenizer and Vocabulary System — is complete. The
+syntax-aware chunks produced in this phase are processed by the project-owned
+lexer and tokenizer. See [TOKENIZER.md](TOKENIZER.md).
 
-The next phase is Phase 5: Custom Neural Network Architecture.
+Phase 5 — Custom Neural Network Architecture — is implemented and has passed
+full backend validation. See [PHASE_5_NEURAL_ARCHITECTURE.md](PHASES/PHASE_5_NEURAL_ARCHITECTURE.md)
+and [MODEL_DESIGN.md](MODEL_DESIGN.md).
+
+The next phase is Phase 6: Dataset Construction.

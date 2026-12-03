@@ -165,14 +165,10 @@ use of `httpx` with `starlette.testclient`. It did not cause a test failure.
 - [x] Full backend validation.
 - [x] Technical documentation.
 
-## 7. Next Phase
+## 7. Subsequent Phase Status
 
-Phase 5: Custom Neural Network Architecture.
+Phase 5 — Custom Neural Network Architecture — is implemented and has passed
+full backend validation. See [PHASE_5_NEURAL_ARCHITECTURE.md](PHASE_5_NEURAL_ARCHITECTURE.md)
+and [MODEL_DESIGN.md](../MODEL_DESIGN.md).
 
-The next phase will implement project-owned PyTorch modules for token embeddings,
-positional embeddings, attention, feed-forward layers, encoder blocks, pooling,
-and query/code encoders. The tokenizer and vocabulary produced in this phase will
-supply the token IDs.
-
-The neural architecture must continue to avoid `torch.nn.Transformer` and
-pretrained model implementations.
+The next phase is Phase 6: Dataset Construction.
