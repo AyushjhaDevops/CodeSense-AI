@@ -1,10 +1,12 @@
 # CodeSenseNet — Neural Model Design
 
 ## 1. Objective
-Learn a shared embedding space in which a natural-language description and its relevant
-source-code implementation have high similarity.
+
+Learn a shared embedding space in which a natural-language description and its
+relevant source-code implementation have high similarity.
 
 ## 2. Model Type
+
 A custom dual-encoder neural network:
 - Query encoder: encodes natural-language queries.
 - Code encoder: encodes tokenized source-code chunks.
@@ -14,20 +16,28 @@ The initial experiment will share the embedding and Transformer encoder paramete
 The design may later compare shared and separate encoder weights.
 
 ## 3. Input Processing
-A custom tokenizer will be developed for both natural-language and source-code input.
-It will support identifiers, punctuation, operators, keywords, literals, and subword-like
-splitting rules. Vocabulary construction will use only the training corpus.
 
-Special tokens:
-- PAD
-- UNK
-- BOS
-- EOS
-- SEP
+The project-owned tokenizer is implemented for natural-language input and the five
+supported source languages: Python, JavaScript, TypeScript, Java, and C++.
+
+It uses a custom lexer and byte-level BPE. BPE merges operate within individual
+lexical units, and vocabulary construction uses training data only. See
+[TOKENIZER.md](TOKENIZER.md) for the implementation and API.
+
+Implemented special tokens:
+- PAD (ID 0)
+- UNK (ID 1)
+- BOS (ID 2)
+- EOS (ID 3)
+
+A separator token is not currently implemented. The vocabulary reserves all 256
+single-byte tokens after the four special tokens.
 
 The vocabulary and tokenizer configuration must be versioned with every checkpoint.
+The current tokenizer supports versioned JSON serialization.
 
 ## 4. Embedding Layer
+
 Each token ID is mapped to a trainable vector of dimension d_model.
 Positional embeddings represent token order.
 
@@ -42,6 +52,7 @@ Initial experimental configuration:
 These are starting hyperparameters, not guaranteed optimal values.
 
 ## 5. Transformer Encoder Block
+
 Each encoder block contains:
 1. Multi-head self-attention.
 2. Residual connection.
@@ -58,6 +69,7 @@ The implementation must apply padding masks so padding tokens do not contribute
 to attention or final pooling.
 
 ## 6. Manual Implementation Requirement
+
 Implement project-owned PyTorch modules for:
 - TokenEmbedding
 - PositionalEmbedding
@@ -76,11 +88,13 @@ components such as nn.Linear, nn.Embedding, nn.LayerNorm, nn.Dropout, and PyTorc
 autograd are allowed.
 
 ## 7. Pooling and Projection
-Use masked mean pooling or a documented special-token pooling strategy to obtain a
-fixed-size representation. A projection head maps the pooled representation to the
-embedding dimension. L2 normalization produces unit-length vectors.
+
+Use masked mean pooling or a documented special-token pooling strategy to obtain
+a fixed-size representation. A projection head maps the pooled representation to
+the embedding dimension. L2 normalization produces unit-length vectors.
 
 ## 8. Training Objective
+
 Use contrastive learning on positive query-code pairs.
 
 For a batch of N pairs, calculate normalized query and code embeddings and their
@@ -95,10 +109,11 @@ Training data should include:
 - Random negatives.
 - Hard negatives selected from semantically or lexically similar but incorrect chunks.
 
-Hard negatives must be checked carefully to avoid accidentally treating valid solutions
-as incorrect examples.
+Hard negatives must be checked carefully to avoid accidentally treating valid
+solutions as incorrect examples.
 
 ## 9. Training Controls
+
 - Fixed random seeds.
 - Training-only vocabulary construction.
 - Repository-level data splits.
@@ -110,6 +125,7 @@ as incorrect examples.
 - Experiment configuration logging.
 
 ## 10. Evaluation
+
 Evaluate against:
 - Keyword-search baseline.
 - TF-IDF baseline.
@@ -125,6 +141,7 @@ Metrics:
 - Query latency
 
 ## 11. Model Artifact Versioning
+
 Each model artifact must record:
 - Model architecture version.
 - Vocabulary version.
@@ -135,11 +152,12 @@ Each model artifact must record:
 - Checkpoint identifier.
 
 ## 12. Risks
+
 - Limited training data can reduce semantic generalization.
 - Cross-language pairs may be difficult to align.
 - Long source files may exceed sequence limits.
 - Hard-negative mining can introduce false negatives.
 - Training from scratch may require substantial compute.
 
-The initial implementation must prioritize a reproducible small-scale baseline before
-increasing dataset size or model complexity.
+The initial implementation must prioritize a reproducible small-scale baseline
+before increasing dataset size or model complexity.
