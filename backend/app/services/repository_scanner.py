@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import fnmatch
+import hashlib
 import os
 from dataclasses import dataclass, field
 from pathlib import Path, PurePosixPath
@@ -19,7 +20,6 @@ LANGUAGE_EXTENSIONS: dict[str, str] = {
     ".mts": "typescript",
     ".cts": "typescript",
     ".java": "java",
-    ".c": "cpp",
     ".cc": "cpp",
     ".cpp": "cpp",
     ".cxx": "cpp",
@@ -79,6 +79,7 @@ class ScannedFile:
     extension: str
     size_bytes: int
     line_count: int
+    content_hash: str
 
 
 @dataclass(frozen=True, slots=True)
@@ -274,7 +275,17 @@ class RepositoryScanner:
                 )
                 return None
 
-            content = file_path.read_bytes()
+            with file_path.open("rb") as source_file:
+                content = source_file.read(self.config.max_file_size_bytes + 1)
+
+            if len(content) > self.config.max_file_size_bytes:
+                issues.append(
+                    ScanIssue(
+                        path=relative_path,
+                        reason="file_too_large",
+                    )
+                )
+                return None
 
         except OSError:
             issues.append(
@@ -313,6 +324,7 @@ class RepositoryScanner:
             extension=file_path.suffix.lower(),
             size_bytes=len(content),
             line_count=line_count,
+            content_hash=hashlib.sha256(content).hexdigest(),
         )
 
     @staticmethod

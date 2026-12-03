@@ -1,3 +1,4 @@
+import io
 from pathlib import Path
 
 import pytest
@@ -52,7 +53,6 @@ def test_language_extension_mapping_is_complete():
         ".mts",
         ".cts",
         ".java",
-        ".c",
         ".cc",
         ".cpp",
         ".cxx",
@@ -169,6 +169,26 @@ def test_scan_rejects_oversized_files(tmp_path):
     assert [item.path for item in result.files] == ["small.py"]
     assert len(result.issues) == 1
     assert result.issues[0].path == "large.py"
+    assert result.issues[0].reason == "file_too_large"
+
+
+def test_scan_rejects_file_that_grows_after_initial_stat(tmp_path, monkeypatch):
+    file_path = create_file(tmp_path, "growing.py", b"x")
+    original_open = Path.open
+
+    def fake_open(path, *args, **kwargs):
+        if path == file_path:
+            return io.BytesIO(b"x" * 20)
+        return original_open(path, *args, **kwargs)
+
+    monkeypatch.setattr(Path, "open", fake_open)
+
+    scanner = RepositoryScanner(ScanConfig(max_file_size_bytes=10))
+    result = scanner.scan(tmp_path)
+
+    assert result.files == ()
+    assert len(result.issues) == 1
+    assert result.issues[0].path == "growing.py"
     assert result.issues[0].reason == "file_too_large"
 
 
