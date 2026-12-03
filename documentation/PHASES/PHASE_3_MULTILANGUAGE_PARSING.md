@@ -135,10 +135,13 @@ the use of httpx with starlette.testclient. It did not cause test failures.
 
 Phase 3 was completed and merged through pull request #3. The implementation was merged into main, and local main was synchronized with origin/main.
 
-## 8. Next Phase
+## 8. Subsequent Phase Status
 
-The Phase 4 implementation is complete. Final Git review and GitHub integration are pending.
+Phase 4 — Custom Tokenizer and Vocabulary System — was completed and merged
+through pull request #4.
 
-The custom lexer, byte-level BPE, vocabulary, tokenizer integration, sequence encoding, and versioned serialization are implemented. See [TOKENIZER.md](../TOKENIZER.md) and [PHASE_4_CUSTOM_TOKENIZER.md](PHASE_4_CUSTOM_TOKENIZER.md).
+Phase 5 — Custom Neural Network Architecture — is implemented and has passed
+full backend validation. See [PHASE_5_NEURAL_ARCHITECTURE.md](PHASE_5_NEURAL_ARCHITECTURE.md)
+and [MODEL_DESIGN.md](../MODEL_DESIGN.md).
 
-The next phase is Phase 5: Custom Neural Network Architecture.
+The next phase is Phase 6: Dataset Construction.
