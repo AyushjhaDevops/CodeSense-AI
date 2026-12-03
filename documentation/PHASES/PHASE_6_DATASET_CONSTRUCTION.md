@@ -258,10 +258,18 @@ External source usage must be audited independently. Record dataset versions,
 access dates, official sources, license terms, languages, cleaning operations,
 exclusion reasons, and partition counts before using external data.
 
-## 12. Next Phase
+## 12. Phase 7 Result and Next Phase
 
-Phase 7 — Model Training.
+Phase 7 — Model Training is implemented and automated validation is
+complete.
 
-The training phase will use the custom tokenizer, CodeSenseNet architecture,
-and validated dataset partitions to implement a reproducible training
-workflow without pretrained models or external AI APIs.
+The training infrastructure includes contrastive loss, training and
+validation batching, retrieval metrics, checkpoint management, and a
+CodeSenseNet trainer.
+
+See [Phase 7 — Model Training](PHASE_7_MODEL_TRAINING.md) and
+[TRAINING.md](../TRAINING.md).
+
+No populated production dataset or real-data training run is claimed.
+
+The next phase is Phase 8 — Vector Index.
