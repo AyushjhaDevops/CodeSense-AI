@@ -288,7 +288,6 @@ the test suite still passed.
 
 ## 15. Next Phase
 
-Phase 4 introduces the custom tokenizer and vocabulary system.
+Phase 4 — Custom Tokenizer and Vocabulary System — is complete. The syntax-aware chunks produced in this phase are processed by the project-owned lexer and tokenizer. See [TOKENIZER.md](TOKENIZER.md).
 
-The syntax-aware chunks produced in this phase will become structured input
-for the tokenizer and subsequent neural code representation pipeline.
+The next phase is Phase 5: Custom Neural Network Architecture.
