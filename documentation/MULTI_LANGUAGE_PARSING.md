@@ -296,4 +296,4 @@ Phase 5 — Custom Neural Network Architecture — is implemented and has passed
 full backend validation. See [PHASE_5_NEURAL_ARCHITECTURE.md](PHASES/PHASE_5_NEURAL_ARCHITECTURE.md)
 and [MODEL_DESIGN.md](MODEL_DESIGN.md).
 
-The next phase is Phase 6: Dataset Construction.
+Phase 6 — Dataset Construction is implemented and validated. The next phase is Phase 7: Model Training.

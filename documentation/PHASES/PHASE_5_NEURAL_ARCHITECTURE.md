@@ -284,7 +284,6 @@ of `httpx` with `starlette.testclient`. It did not cause a test failure.
 The neural architecture is implemented, but the following training and
 retrieval capabilities remain future work:
 
-- Dataset construction and query-code pair generation.
 - Training and validation data pipelines.
 - Symmetric contrastive training objective.
 - Temperature-scaled similarity loss.
@@ -295,13 +294,16 @@ retrieval capabilities remain future work:
 These capabilities must be implemented in their respective future phases.
 Their inclusion in the model design does not mean they are already operational.
 
-## 10. Next Phase
+## 10. Subsequent Phase Status
 
-Phase 6 — Dataset Construction.
+Phase 6 — Dataset Construction — is implemented and validated. The pipeline
+provides dataset schemas, positive example construction, repository-level
+partitioning, negative candidate sampling, JSONL serialization, and dataset
+integrity validation. See [PHASE_6_DATASET_CONSTRUCTION.md](PHASE_6_DATASET_CONSTRUCTION.md)
+and [DATASET.md](../DATASET.md).
 
-The next phase will establish the dataset pipeline for training CodeSenseNet.
-It will define query-code examples, positive and negative pairs, repository-level
-data splitting, dataset validation, and reproducible dataset artifacts.
+The next phase is Phase 7 — Model Training.
 
-The Phase 4 tokenizer and Phase 5 neural architecture will be the foundation
-for the dataset and subsequent training pipeline.
+Phase 7 will use the Phase 4 custom tokenizer, Phase 5 CodeSenseNet
+architecture, and Phase 6 validated dataset partitions to implement
+reproducible model training.
