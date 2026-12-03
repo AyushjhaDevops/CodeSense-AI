@@ -1,7 +1,9 @@
 # Phase 1 — System Design and Technical Documentation
 
 ## Status
-In Progress
+Merged into main via PR #1.
+
+Merge commit: `7696b0b`.
 
 ## Objectives
 - Define project scope and problem statement.

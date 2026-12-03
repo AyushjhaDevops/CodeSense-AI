@@ -14,7 +14,7 @@ languages, and extracts metadata required by subsequent indexing stages.
 | JavaScript | .js, .jsx, .mjs, .cjs |
 | TypeScript | .ts, .tsx, .mts, .cts |
 | Java | .java |
-| C++ | .c, .cc, .cpp, .cxx, .h, .hh, .hpp, .hxx |
+| C++ | .cc, .cpp, .cxx, .h, .hh, .hpp, .hxx |
 
 ## Architecture
 
@@ -38,7 +38,8 @@ Main components:
 4. Exclude generated and configured directories.
 5. Identify supported source-code extensions.
 6. Enforce the configured file-size limit.
-7. Read and validate UTF-8 source files.
+7. Read at most the configured size limit plus one byte and reject files that exceed the limit.
+8. Validate UTF-8 source files.
 8. Calculate file metadata.
 9. Return deterministically sorted results.
 
@@ -51,6 +52,7 @@ Each discovered source file contains:
 - File extension
 - File size in bytes
 - Number of source lines
+- SHA-256 content hash
 
 ## Default Exclusions
 
@@ -85,7 +87,7 @@ The scanner excludes common generated and dependency directories:
 - Maximum source-file size
 - Optional symbolic-link traversal
 
-The default maximum file size is 1 MiB.
+The default maximum file size is 1 MiB. The scanner checks the size before reading and bounds the read to the configured limit plus one byte, protecting against files that grow after the initial check.
 
 Symbolic links are not followed by default.
 
@@ -127,4 +129,4 @@ UTF-8 validation, deterministic ordering, symbolic links, and invalid paths.
 This phase implements repository discovery and metadata extraction only.
 
 Tree-sitter parsing, syntax-aware chunking, and code structure extraction
-are planned for Phase 3.
+are implemented in Phase 3. See `documentation/MULTI_LANGUAGE_PARSING.md`.

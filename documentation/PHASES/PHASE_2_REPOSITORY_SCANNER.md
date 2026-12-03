@@ -48,9 +48,9 @@ source-code files and extracts metadata for future semantic indexing.
 
 ## Status
 
-Implementation and initial verification complete.
+Merged into main via PR #2.
 
-Pending final review, commit, push, and pull request merge.
+Merge commit: `4c36f07`.
 
 ## Next Phase
 
